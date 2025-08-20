@@ -1,32 +1,25 @@
+import { TODO_STATUS_ARRAY } from "@/app/constants";
 import React, { useState } from "react";
 import { TextInput, View } from "react-native";
 import DropDownPicker from "react-native-dropdown-picker";
 
-const PriorityValuesArray = [
-  {
-    label: "All",
-    value: "all",
-  },
-  {
-    label: "Completed",
-    value: "completed",
-  },
-  {
-    label: "Pending",
-    value: "pending",
-  },
-];
-
+interface FilterProps {
+  filterDropDownValue: "all" | "pending" | "completed";
+  setFilterDropDownValue: React.Dispatch<
+    React.SetStateAction<"all" | "pending" | "completed">
+  >;
+  searchTerm: string;
+  setSearchTerm: React.Dispatch<React.SetStateAction<string>>;
+}
 const Filters = ({
   filterDropDownValue,
   setFilterDropDownValue,
   searchTerm,
   setSearchTerm,
-}: any) => {
+}: FilterProps) => {
   const [filterDropDownOpen, setFilterDropDownOpen] = useState(false);
 
-  const [priorityValuesArr, setPriorityValuesArr] =
-    useState(PriorityValuesArray);
+  const [priorityValuesArr, setPriorityValuesArr] = useState(TODO_STATUS_ARRAY);
   return (
     <View className="flex flex-column gap-4 ">
       <TextInput

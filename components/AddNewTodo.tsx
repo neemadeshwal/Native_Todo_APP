@@ -1,23 +1,10 @@
+import { PRIORITY_VALUES_ARRAY } from "@/app/constants";
 import { useAppDispatch } from "@/store/hook";
-import { addNewTodoAsync, editTodoAsync } from "@/store/slice/todoSlice";
+import { addNewTodoAsync, editTodoAsync, Todos } from "@/store/slice/todoSlice";
 import { X } from "lucide-react-native";
 import React, { useState } from "react";
 import { Text, TextInput, TouchableOpacity, View } from "react-native";
 import DropDownPicker from "react-native-dropdown-picker";
-const PriorityValuesArray = [
-  {
-    label: "High",
-    value: "high",
-  },
-  {
-    label: "Medium",
-    value: "medium",
-  },
-  {
-    label: "Low",
-    value: "low",
-  },
-];
 
 interface todoData {
   title: string;
@@ -30,16 +17,16 @@ const AddNewTodo = ({
   isEdit,
   editTodoData,
 }: {
-  setCloseDialog: any;
+  setCloseDialog: React.Dispatch<React.SetStateAction<boolean>>;
   isEdit?: boolean;
-  editTodoData?: any;
+  editTodoData?: Todos;
 }) => {
   const [priorityDialogOpen, setPriorityDialogOpen] = useState(false);
-  const [priorityItems, setPriorityItems] = useState(PriorityValuesArray);
+  const [priorityItems, setPriorityItems] = useState(PRIORITY_VALUES_ARRAY);
   const [todoData, setTodoData] = useState<todoData>({
-    title: isEdit && editTodoData.title ? editTodoData.title : "",
-    content: isEdit && editTodoData.content ? editTodoData.content : "",
-    priority: isEdit && editTodoData.priority ? editTodoData.priority : "low",
+    title: editTodoData?.title || "",
+    content: editTodoData?.content || "",
+    priority: editTodoData?.priority || "low",
   });
   const [isTitleFilled, setIsTitleFilled] = useState(false);
 
@@ -50,7 +37,7 @@ const AddNewTodo = ({
       return;
     }
     try {
-      if (isEdit) {
+      if (isEdit && editTodoData) {
         dispatch(editTodoAsync({ ...editTodoData, ...todoData }));
       } else {
         dispatch(
@@ -106,7 +93,7 @@ const AddNewTodo = ({
               setTodoData((prevVal) => ({ ...prevVal, title: value }))
             }
             value={todoData.title}
-            placeholder="enter title"
+            placeholder="Enter title"
             className={`border border-2 rounded-lg px-4 py-3 text-lg `}
           />
         </View>
@@ -119,7 +106,7 @@ const AddNewTodo = ({
             onChangeText={(value) =>
               setTodoData((prevVal) => ({ ...prevVal, content: value }))
             }
-            placeholder="enter content"
+            placeholder="Enter content"
             className="border border-2 rounded-lg px-4 py-3 text-lg "
           />
         </View>
@@ -139,7 +126,7 @@ const AddNewTodo = ({
             }}
             items={priorityItems}
             setItems={setPriorityItems}
-            placeholder="select priority"
+            placeholder="Select priority"
           />
         </View>
         <TouchableOpacity

@@ -1,6 +1,6 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { createAsyncThunk, createSlice, PayloadAction } from "@reduxjs/toolkit";
-interface Todos {
+import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
+export interface Todos {
   title: string;
   content: string;
   priority: "high" | "medium" | "low";
@@ -96,35 +96,15 @@ export const deleteTodoAsync = createAsyncThunk(
 const todoSlice = createSlice({
   name: "todos",
   initialState,
-  reducers: {
-    addNewTodo: (state, action: PayloadAction<Todos>) => {
-      state.todoList.push(action.payload);
-    },
-    editTodo: (state, action: PayloadAction<Todos>) => {
-      const idx = state.todoList.findIndex(
-        (item) => item.id === action.payload.id
-      );
-      if (idx !== -1) {
-        state.todoList[idx] = action.payload;
-      }
-    },
-    deleteTodo: (state, action: PayloadAction<String>) => {
-      state.todoList = state.todoList.filter(
-        (item) => item.id !== action.payload
-      );
-    },
-  },
+  reducers: {},
   extraReducers: (builder) => {
     builder.addCase(addNewTodoAsync.fulfilled, (state, action) => {
       state.todoList.push(action.payload);
     });
     builder.addCase(editTodoAsync.fulfilled, (state, action) => {
-      const idx = state.todoList.findIndex(
-        (item) => item.id === action.payload.id
+      state.todoList = state.todoList.map((item) =>
+        item.id === action.payload.id ? action.payload : item
       );
-      if (idx !== -1) {
-        state.todoList[idx] = action.payload;
-      }
     });
     builder.addCase(deleteTodoAsync.fulfilled, (state, action) => {
       state.todoList = state.todoList.filter(
@@ -139,7 +119,5 @@ const todoSlice = createSlice({
     });
   },
 });
-
-export const { addNewTodo, editTodo, deleteTodo } = todoSlice.actions;
 
 export default todoSlice.reducer;

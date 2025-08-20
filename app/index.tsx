@@ -1,4 +1,5 @@
 import AddNewTodo from "@/components/AddNewTodo";
+import CustomModal from "@/components/CustomModal";
 import Filters from "@/components/Filters";
 import TodoCard from "@/components/TodoCard";
 import { useAppDispatch, useAppSelector } from "@/store/hook";
@@ -8,7 +9,6 @@ import { useEffect, useState } from "react";
 import {
   FlatList,
   ImageBackground,
-  Modal,
   Text,
   TouchableOpacity,
   View,
@@ -112,16 +112,14 @@ export default function Index() {
       </View>
 
       {addNewTodoDialog && (
-        <Modal
+        <CustomModal
           visible={addNewTodoDialog}
-          animationType="slide"
-          transparent={true}
           onRequestClose={() => setAddNewTodoDialog(false)}
         >
           <View className="h-full bg-gray-800/50 absolute left-0 top-0 w-full z-50  rounded-lg justify-center items-center">
             <AddNewTodo setCloseDialog={setAddNewTodoDialog} />
           </View>
-        </Modal>
+        </CustomModal>
       )}
     </View>
   );

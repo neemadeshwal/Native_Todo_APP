@@ -1,10 +1,12 @@
+import { PRIORITY_STYLES } from "@/app/constants";
 import { useAppDispatch } from "@/store/hook";
 import { toggleTodoCompletedAsync } from "@/store/slice/todoSlice";
 import { Checkbox } from "expo-checkbox";
 import { Edit, Trash } from "lucide-react-native";
 import React, { useState } from "react";
-import { Modal, Text, TouchableOpacity, View } from "react-native";
+import { Text, TouchableOpacity, View } from "react-native";
 import AddNewTodo from "./AddNewTodo";
+import CustomModal from "./CustomModal";
 import DeleteTodoDialog from "./DeleteTodoDialog";
 
 const TodoCard = ({ todoData }: { todoData: any }) => {
@@ -51,11 +53,7 @@ const TodoCard = ({ todoData }: { todoData: any }) => {
       <View className="flex flex-row justify-between items-center mt-4">
         <Text
           className={`text-sm font-bold px-3 py-1 rounded-2xl capitalize ${
-            priority === "high"
-              ? "bg-red-200 text-red-600"
-              : priority === "medium"
-                ? "bg-orange-200 text-orange-600"
-                : "bg-yellow-300 text-yellow-800"
+            PRIORITY_STYLES[priority as "low" | "medium" | "high"]
           }`}
         >
           {priority}
@@ -73,12 +71,7 @@ const TodoCard = ({ todoData }: { todoData: any }) => {
       </View>
 
       {/* Edit Modal */}
-      <Modal
-        visible={isEdit}
-        transparent
-        animationType="fade"
-        onRequestClose={() => setIsEdit(false)}
-      >
+      <CustomModal visible={isEdit} onRequestClose={() => setIsEdit(false)}>
         <View className="flex-1 bg-gray-800/50 bg-opacity-50 justify-center items-center">
           <AddNewTodo
             isEdit={true}
@@ -86,13 +79,12 @@ const TodoCard = ({ todoData }: { todoData: any }) => {
             setCloseDialog={setIsEdit}
           />
         </View>
-      </Modal>
+      </CustomModal>
 
       {/* Delete Modal */}
-      <Modal
+
+      <CustomModal
         visible={!!deleteTodoId}
-        transparent
-        animationType="fade"
         onRequestClose={() => setDeleteTodoId(null)}
       >
         <View className="flex-1 bg-gray-800/50 bg-opacity-50 justify-center items-center">
@@ -101,7 +93,7 @@ const TodoCard = ({ todoData }: { todoData: any }) => {
             setDeleteTodo={setDeleteTodoId}
           />
         </View>
-      </Modal>
+      </CustomModal>
     </View>
   );
 };

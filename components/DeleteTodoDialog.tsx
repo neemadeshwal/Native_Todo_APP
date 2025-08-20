@@ -20,7 +20,7 @@ const DeleteTodoDialog = ({
   return (
     <View className=" relative w-[90%] h-[20%] flex flex-column justify-between text-xl  z-[100000] bg-gray-50 border border-gray-300  shadow-2xl rounded-xl p-6 ">
       <Text className="text-xl text-gray-600 ">
-        Are you sure you wanna delete this todo.
+        Are you sure you wanna delete this todo?
       </Text>
       <View className="relative flex flex-row justify-between px-6 ">
         <TouchableOpacity
